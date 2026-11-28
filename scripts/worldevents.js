@@ -150,12 +150,21 @@ function worldEvents(year) {
     }
 
     // Seven Years War
-    if (nextYear == 1763) {
-        // Treaty of Paris of 1763
-        
+    if (nextYear == 1762) {
         if (rng(32, nextYear) <= superUnlikely &&
             civ["AQU"].strength <= 0
         ) {
+            c.pax_francia = true;
+        } else {
+            if (civ["SPA"].strength > 0) {
+                civ["LOU"].owner = "SPA";
+            }
+        }
+    }
+    if (nextYear == 1763) {
+        // Treaty of Paris of 1763
+        
+        if (c.pax_francia) {
             // France wins altimeline
             worldNews(`Treaty of Paris of ${nextYear}`,
                         `${civ["ENG"].name} and ${civ["FRA"].name} have signed the Treaty of Paris, ending the Seven Years’ War and securing ${civ["FRA"].name} as the dominating power.`,
@@ -173,7 +182,6 @@ function worldEvents(year) {
             civ["USA"].owner = "none";
             civ["AUS"].strong = true;
             c.usa_exists = false;
-            c.pax_francia = true;
             c.unified_italy = false;
         } else {
             // Britain wins (normal)
@@ -182,7 +190,6 @@ function worldEvents(year) {
                         "https://www.constitutionfacts.com/images/2-9ToP/TreatyofParis.jpg",
                         false, 104, nextYear, 2, true);
 
-            civ["SPAc"].state = 9;
             civ["CAN"].state = 5;
             civ["QUE"].strength = 0;
             civ["IRO"].strength = 0;
@@ -229,10 +236,11 @@ function worldEvents(year) {
         if (nextYear == 1915) {
             if (currentAlliance("FRA") != currentAlliance("GER") && currentAlliance("RUS") != currentAlliance("GER")) {
                 civ["GER"].state = 9;
+                civ["HRE"].state = 6;
+                civ["HRE"].hideName = true;
 
                 if (civ["GER"].name == "Prussia") {
-                    civ["GER"].name = "N. German Confed.";
-                    civ["HRE"].state = 6;
+                    civ["GER"].name = "N. Germany";
                 }
             }
             civ["BUL"].state = 9;
@@ -293,7 +301,8 @@ function worldEvents(year) {
                 civ["GER"].state = "a";
                 civ["AUS"].strong = true;
                 civ["OTT"].strong = true;
-                civ["POL"].strength = 0;
+                civ["POL"].weak = true;
+                civ["POL"].name = "Poland";
                 civ["KON"].strength = 0;
                 civ["VIE"].owner = "GER";
                 civ["MLY"].owner = "GER";
@@ -301,14 +310,13 @@ function worldEvents(year) {
                 if (c.british_raj) {
                     civ["AFG"].state = 6;
                     civ["RAJ"].state = "a";
+                    civ["RAJ"].defaultcolor = [];
                 }
                 civ["NEP"].state = "a";
                 civ["SYR"].strength = 0;
                 civ["ENGb"].strength = 0;
 
-                civ["ARG"].state = "a";
-                civ["PAR"].strength = 0;
-                civ["URU"].strength = 0;
+                annex(civ, "ARG", ["PAR", "URU"]);
 
                 civ["GEO"].state = "a";
                 civ["GEO"].strength = 1000;
@@ -354,7 +362,7 @@ function worldEvents(year) {
                     civ["ENGb"].strength = 0;
                 }
 
-                civ["ITA"].state = 8;
+                if (c.unified_italy) civ["ITA"].state = 8;
                 civ["BUL"].state = 10;
                 civ["ROA"].state = 3;
 
@@ -366,6 +374,8 @@ function worldEvents(year) {
 
                 civ["GER"].state = 10;
                 civ["SER"].name = "Yugoslavia";
+                civ["SER"].y -= 8;
+                civ["SER"].x -= 18;
 
                 if (civ["CSA"].strength > 0) {
                     annex(civ, "USA", ["CSA"]);
@@ -416,19 +426,19 @@ function worldEvents(year) {
 
             // Special losing cases
             if (c.ww1Loser.includes("AUS")) {
-                civ["CZE"].strength = 400;
-                civ["CZE"].name = "Czechoslovakia";
-                civ["CZE"].state = 3;
-
                 if (rng(63, nextYear) <= unlikely) {
                     civ["AUS"].strength += 100;
                 } else {
                     civ["AUS"].state = 11;
                     civ["AUS"].name = "Austria";
-                    civ["AUS"].x -= 20;
-                    civ["AUS"].size -= 3;
+                    civ["AUS"].x = 1330;
+                    civ["AUS"].size = 4;
+
+                    civ["HUN"].strength = 800;
+                    civ["CZE"].strength = 400;
+                    civ["CZE"].name = "Czechoslovakia";
+                    civ["CZE"].state = 3;
                 }
-                civ["HUN"].strength = 800;
             }
             if (c.ww1Loser.includes("OTT")) {
                 civ["SYR"].strength = 400;
@@ -448,11 +458,14 @@ function worldEvents(year) {
         if (nextYear == 1939) {
             //if (c.ww2) {
             civ["AUS"].strength = 0;
+            civ["HUN"].strength = 1000;
             civ["CZE"].name = "Bohemia";
             civ["CZE"].state = null;
             civ["POL"].state = null;
             civ["RUS"].merge = [];
             civ["GER"].state = 11;
+            civ["POL"].name = "Poland";
+            civ["POL"].merge = [];
 
             worldNews(`Germany Invades Poland`,
                         `German forces have crossed into Poland, plunging Europe into potentially further conflict.`,
@@ -496,7 +509,7 @@ function worldEvents(year) {
 
         if (nextYear == 1941) {
             civ["GER"].state = 14;
-            civ["ITA"].state = 10;
+            if (c.unified_italy) civ["ITA"].state = 10;
             civ["GRE"].color = [102, 168, 96];
             civ["BUL"].state = 9;
             civ["PER"].owner = "ENG";
@@ -529,6 +542,7 @@ function worldEvents(year) {
             }
             }*/
             civ["GER"].state = 11;
+            civ["CZE"].state = null;
             worldNews(`D-Day Landings`,
                         `Allied forces have landed in Normandy, opening a Western Front and beginning the liberation of Nazi-occupied Europe.`,
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQunpLcEMwi7BNfSZsYd2AvC16t-kfx5BbVCg&s",
@@ -549,12 +563,15 @@ function worldEvents(year) {
                 c.af_decolonization_level = 0;
                 
                 civ["ITAx"].weak = false;
-                civ["ITAx"].hideName = false;
                 civ["ITAx"].state = "a";
+                civ["ABY"].strength = 0;
                 civ["ITAx"].owner = "ITA";
+                civ["LIB"].owner = "ITA";
                 civ["SIB"].state = "a";
                 civ["SIB"].strength = 100;
                 //civ["RUS"].name = "Russian Anarchy States";
+                civ["SER"].color = [88, 86, 83];
+                civ["SER"].weak = true;
                 civ["RUS"].hideName = true;
                 civ["RUS"].color = [88, 86, 83];
                 civ["RUS"].ideology = "anarchy";
@@ -570,6 +587,8 @@ function worldEvents(year) {
                 civ["HOR"].color = [104, 102, 100];
 
                 civ["GER"].state = 13;
+                civ["GER"].size += 3;
+                civ["BEL"].strength = 0;
 
                 civ["UKR"].state = "a";
                 civ["UKR"].strength = 100;
@@ -602,14 +621,17 @@ function worldEvents(year) {
                 civ["POL"].strength = 500;
                 civ["POL"].state = 9;
                 civ["GER"].state = 15;
-                civ["ITA"].state = 8;
+                if (c.unified_italy) civ["ITA"].state = 8;
                 civ["ITA"].color = [];
                 civ["AUS"].strength = 300;
                 civ["BUL"].state = 10;
                 civ["VIE"].owner = "none";
                 civ["PER"].owner = "none";
 
-                c.cold_war = true;
+                // TODO: make this more dynamic
+                if (c.usa_exists) {
+                    c.cold_war = true;
+                }
 
                 altHist(nextYear,"post_ww2_europe_borders");
             }
@@ -633,34 +655,36 @@ function worldEvents(year) {
                 counter++;
             }
         }
-        if (nextYear == 1946) {
-            // WW2 Aftermath (Normal)
-            if (!c.fuhrerreich) {
-                if (rng(130, nextYear) <= unlikely) {
-                    civ["KOR"].strength = 500;
-                    civ["JAPn"].strength = 600;
-                } else {
-                    // Splitting of Korea (Normal)
-                    civ["KOR"].strength = 500;
-                    civ["KOR"].y += 15;
-                    civ["KOR"].name = "S. Korea";
-                    civ["DRK"].strength = 400;
-                }
-
-                if (rng(132, nextYear) <= veryUnlikely) {
-                    civ["SER"].name = "Greater Yugoslavia";
-                    civ["SER"].state = "a";
-                    civ["BUL"].name = "";
-                }
+    }
+    if (nextYear == 1946) {
+        // WW2 Aftermath (Normal)
+        if (!c.fuhrerreich && c.cold_war) {
+            if (!c.big_japan && rng(130, nextYear) <= unlikely) {
+                civ["KOR"].strength = 500;
+                civ["JAPn"].strength = 600;
             } else {
-                civ["ITAx"].owner = "ITA";
+                // Splitting of Korea (Normal)
+                civ["KOR"].strength = 500;
+                civ["KOR"].y += 15;
+                civ["KOR"].name = "S. Korea";
+                civ["DRK"].strength = 400;
+                civ["DRK"].name = "N. Korea";
+                civ["DRK"].color = [];
             }
+
+            if (rng(132, nextYear) <= veryUnlikely) {
+                civ["SER"].name = "Greater Yugoslavia";
+                civ["SER"].state = "a";
+                civ["BUL"].name = "";
+            }
+        } else {
+            civ["ITAx"].owner = "ITA";
         }
     }
 
     // WWII
     if (!c.kaiserreich) {
-        if (nextYear == 1939) {
+        if (nextYear == 1939 && c.unified_italy) {
             civ["ITA"].state = 9;
             civ["ALB"].strength = 0;
             civ["SER"].weak = true;
@@ -690,8 +714,10 @@ function worldEvents(year) {
         civ["ABY"].state = 6;
         civ["ABY"].owner = "none";
         civ["ITAx"].weak = true;
-        civ["ITAx"].owner = "FRA";
+        civ["ITAx"].owner = civ["ENGx"].owner;
         civ["ITAx"].hideName = true;
+        civ["LIB"].state = 2;
+        civ["LIB"].owner = civ["FRAx"].owner;
     }
     
     if (nextYear == 1947) {
@@ -770,7 +796,7 @@ function worldEvents(year) {
                 c.firstMoonImg = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs7t7GL1O9avMZHdQPPtNHu4bYQR3nyFiUew&s";
             }
 
-            worldNews(`${c.firstMoon} on Moon`,
+            worldNews(`${c.firstMoon} on the Moon`,
                     `${c.firstMoonAdj} astronauts have successfully landed on the Moon, marking humanity’s first steps on another world.`,
                     c.firstMoonImg,
                     c.firstMoon == "USA" ? false : true, 79, nextYear, 3, true);
@@ -798,4 +824,6 @@ function worldEvents(year) {
     if (seed == '616' || seed == '199999') {
         altHist(nextYear, "earth_616");
     }
+
+    updateProvinces(year);
 }

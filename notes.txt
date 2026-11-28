@@ -29,11 +29,11 @@
 <-- Cool Seeds -->
     Nova Roma: 7wFQT1Jt
     Carthage: 888852Ze  civ["ALA"].owner = "none";
+    Disunited states: {176=0}
     No Greece:  
     Colonization: 1T7iJ4x3
                   22i10amM
     Soviets win: 97 7INtv313    14h13258
-    Glitched: l2QyLLl4
     Congo Lake: {128=0}
     Fuhrerreich: {151=0,146=0}
     Texas: 50Je7757
@@ -52,7 +52,7 @@
          s897s1L9
 
 <-- Last ID used -->
-    RNG: 171
+    RNG: 177
 
 <-- Region Theory -->
   Beginning: Regular year-based increments

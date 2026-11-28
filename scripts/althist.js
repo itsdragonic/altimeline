@@ -44,6 +44,7 @@ function altHist(year,id) {
                     civ["URU"].name = "Richmond";
                     civ["COL"].name = "Columbia";
                     civ["GCO"].name = "Grand Columbia";
+                    civ["CUB"].defaultname = "New Albion";
                     if (rng(25, nextYear) < unlikely) {
                         civ["ARG"].name = "Silverland";
                     } else {
@@ -92,7 +93,7 @@ function altHist(year,id) {
                 civ["FRA"].ideology = "communism";
                 civ["FRA"].name = "French Commune";
                 civ["FRA"].color = [213, 68, 68];
-                civ["FRA"].x -= 100;
+                civ["FRA"].x -= 90;
                 civ["USA"].adjective = "Oceanian";
                 c.unitedStates = -9999;
                 for (const key in civs[nextYear]) {
@@ -144,12 +145,13 @@ function altHist(year,id) {
             }
             
             if (nextYear == 1957 && c.orwell1984) {
-                civ["RAJ"].state = 'a';
+                civ["RAJ"].state = "a";
                 civ["RAJ"].name = "Indian States";
+                civ["RAJ"].defaultcolor = [];
                 civ["PAK"].strength = 0;
                 civ["AFG"].state = 6;
                 
-                civ["NEP"].state = 'a';
+                civ["NEP"].state = "a";
                 annex(civ,"CHI",["NEP","BHU"]);
                 annex(civ,"USA",["CUB", "CEN", "HAI"]);
                 civ["PER"].owner = "none";
@@ -232,7 +234,7 @@ function altHist(year,id) {
                 civ["HUN"].strong = true;
                 civ["CZE"].name = "Czechia";
                 civ["SER"].state = 6;
-                civ["SER"].x += 5;
+                civ["SER"].x += 15;
                 civ["SER"].name = "Serbia";
             }
 

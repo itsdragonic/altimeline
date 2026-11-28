@@ -76,6 +76,8 @@ firstYear[oppositeYear] = {
         techecon: 0,
         merge: [],
     },
+    "provinces": {
+    },
     "conditions": {
         superpowers: [],
         taken_names: [], // for colonies
@@ -491,7 +493,7 @@ function owner(civ, id, colors, name, name2, nameFirst) {
 }
 
 function newLand(civ, nation) {
-    if (civ[nation].owner != null) {
+    if (civ[nation].owner != null && civ[nation].owner != "none") {
         if (civ[civ[nation].owner].defaultname != null) {
             civ[nation].name = `New ${civ[civ[nation].owner].defaultname}`;
         } else {
@@ -505,11 +507,23 @@ function annex(civ, country, annexed) {
     civ[country].merge = [...civ[country].merge];
 
     annexed.forEach((value) => {
+        // Add the annexed country to the merge array if not already there
         if (!civ[country].merge.includes(value)) {
             civ[country].merge.push(value);
         }
+        
+        // Zero out the annexed country's stats
         civ[value].strength = 0;
         civ[value].merge = [];
+
+        // Transfer ownership of any subjects/territories of the annexed country
+        if (value.color != []) {
+            for (let nation in civ) {
+                if (civ[nation].owner === value) {
+                    civ[nation].owner = country;
+                }
+            }
+        }
     });
 }
 
@@ -600,6 +614,7 @@ function addCountry(id, name, state, x, y, size) {
         y: y,               //  - y pos of text
         size: size,         //  - size of text
         merge: [],          //  - used for annexing countries
+        color: [],
 
         // adjective            - word used for colonies (ex: British America)
         // color                - color of country
@@ -626,10 +641,10 @@ addCountry("INDg", "Genosha", null, 1620, 690, 6);
 // Civilizations
 addCountry("MES", "Assyria / Babylon", 1, 1500, 372, 5);
 addCountry("GEO", "Colchis", 1, 1520, 315, 5);
-addCountry("ARM", "Hayasha-Azzi", 1, 1486, 325, 5);
+addCountry("ARM", "Hayasha-Azzi", 1, 1486, 329, 5);
 addCountry("MYA", "Dhanyawadi", 1, 1900, 490, 5);
 addCountry("ROM", "Roman Empire", '1a', 1257, 330, 6);
-addCountry("KOR", "Jin", 2, 2115, 375, 7);
+addCountry("KOR", "Jin", 2, 2115, 375, 6);
 addCountry("DRK", "Gojoseon", 2, 2080, 330, 5);
 
 addCountry("MON", "Xiongnu", 1, 1890, 290, 15);
@@ -691,14 +706,14 @@ addCountry("SWE", "Sweden", 1, 1320, 188, 7);
 addCountry("DEN", "Denmark", 2, 1309, 210, 4);
 
 addCountry("HRE", "H.R.E.", 1, 1305, 250, 6);
-addCountry("FRA", "France", 1, 1250, 280, 6);
+addCountry("FRA", "France", 1, 1240, 280, 6);
 addCountry("ITA", "", 1, 1240, 290, 5);
 addCountry("BUR", "Lotharingia", 1, 1275, 260, 5);
 addCountry("RUS", "Kieven Rus'", 1, 1411, 240, 14);
 addCountry("OMA", "Oman", 1, 1660, 480, 6);
 addCountry("ICE", "Iceland", 1, 1145, 143, 5);
 addCountry("HUN", "Hungary", 1, 1370, 275, 5);
-addCountry("POL", "Poland", 2, 1375, 245, 4);
+addCountry("POL", "Poland", 2, 1375, 245, 5);
 addCountry("FAT", "Fatamid Caliphate", 1, 1390, 400, 6);
 addCountry("VIN", "Vinland", 1, 868, 250, 6);
 addCountry("IRE", "Irish Kingdoms", 1);
@@ -720,7 +735,7 @@ addCountry("MAL", "Mali Empire", 1, 1140, 545, 6);
 addCountry("SCO", "Picts", 1, 1215, 205, 5);
 addCountry("THA", "Sukhothal", 1, 1940, 530, 5);
 
-addCountry("OTT", "Ottoman Empire", 1, 1380, 340, 9);
+addCountry("OTT", "Ottoman Empire", 1, 1380, 340, 8);
 addCountry("KIL", "Kilwa", 1, 1545, 720, 6);
 addCountry("NIG", "West African Kingdoms", 1, 1220, 585, 5);
 addCountry("ZEA", "Maori", 1, 2350, 960, 10);
@@ -750,24 +765,24 @@ addCountry("PHI", "Philippines (Sp.)", 1, 2130, 555, 7);
 addCountry("TON", "Tondo", 1, 2136, 530, 5);
 addCountry("BUT", "Butuan", 1, 2178, 584, 5);
 addCountry("PORa", "Portuguese Colonies", 1, 1345, 775, 7);
-addCountry("DUT", "U.P.", 1, 1290, 233, 4);
+addCountry("DUT", "U.P.", 1, 1280, 233, 4);
 addCountry("DAR", "Darfur Sennar", 1, 1380, 540, 6);
 
 addCountry("DENc", "Greenland ( Den. )", 2, 1000, 165, 9);
 addCountry("CAN", "Canada", 1, 810, 290, 9);
 addCountry("QUE", "Quebec", 1, 750, 270, 9);
 addCountry("DUTc", "New Netherlands", 1, 760, 330, 4);
-addCountry("GER", "Brandenburg-Prus.", 1, 1340, 230, 5);
+addCountry("GER", "Brandenburg-Prus.", 1, 1330, 230, 5);
 addCountry("DUTi", "Dutch East Indies", 1, 2000, 680, 9);
 addCountry("FRAk", "St. Domingue", 1, 700, 505, 4);
 addCountry("DUTb", "Dutch Brazil", 1, 900, 680, 9);
 addCountry("PORi", "Timor", 1, 2170, 725, 4);
 addCountry("MAN", "Qing Dynasty", 1, 1915, 320, 12);
-addCountry("ENGk", "British Caribbean", 1);
+addCountry("ENGk", "British Caribbean", 1, 720, 455, 6);
 addCountry("SWEc", "New Sweden", 1, 735, 343, 4);
 addCountry("SUR", "Suriname", 1, 835, 595, 4);
 addCountry("FGU", "French Guiana", 1, 860, 605, 4);
-addCountry("SWI", "Switzerland", 1, 1310, 282, 3.5);
+addCountry("SWI", "Switz.", 1, 1310, 282, 4);
 addCountry("DUTs", "Cape Colony", 1, 1280, 915, 7);
 
 addCountry("FRAa", "Mauritius", 1);
@@ -775,11 +790,11 @@ addCountry("AFG", "Durrani Empire", 1, 1680, 390, 6);
 addCountry("RAJ", "East India Co.", 1, 1720, 480, 8);
 addCountry("USA", "United States of America", 1, 706, 343, 11);
 addCountry("BHU", "Bhutan", 1, 1885, 430, 4);
-addCountry("PORz", "Portuguese Australia", 1);
-addCountry("FRAz", "French Australia", 1);
-addCountry("DUTz", "Dutch Australia", 1);
+addCountry("PORz", "Portuguese Australia", 1, 2132, 967, 8);
+addCountry("FRAz", "French Australia", 1, 1932, 855, 9);
+addCountry("DUTz", "Dutch Australia", 1, 2103, 760, 8);
 addCountry("ENGa", "Pacific Islands", 1, 2170, 860, 9);
-addCountry("ALA", "Russian America", 1, 360, 180, 7);
+addCountry("ALA", "Alaska", 1, 360, 180, 7);
 addCountry("ENGs", "South Africa", 1, 1270, 910, 9);
 
 addCountry("LOU", "Louisiana", 1, 510, 320, 11);
@@ -800,7 +815,7 @@ addCountry("COL", "Colombia", 1, 670, 630, 8);
 addCountry("URU", "Uruguay", 1, 850, 912, 5);
 addCountry("FAK", "Falklands", 1, 900, 1070, 4);
 addCountry("LBR", "Liberia", 1, 1145, 605, 5);
-addCountry("BEL", "Bel.", 1, 1286, 249, 4);
+addCountry("BEL", "Bel.", 1, 1285, 249, 4);
 addCountry("TEX", "Texas", 1, 550, 390, 8);
 addCountry("AUZ", "Australia", 1, 2120, 850, 15);
 addCountry("FRAx", "French Africa", 1, 1250, 365, 5);
@@ -813,8 +828,8 @@ addCountry("PNG", "Papau New Guinea", 1, 2340, 725, 10);
 addCountry("GERc", "New Guinea", 1, 2300, 688, 10);
 addCountry("GERx", "German Africa", 1, 1470, 720, 10);
 addCountry("SPAx", "Spanish Sahara", 1, 980, 445, 8);
-addCountry("ITAx", "Italian Africa", 1, 1290, 450, 9);
-addCountry("ENGx", "British Colonies", 1, 1360, 490, 10);
+addCountry("ITAx", "Italian Africa", 1, 1612, 605, 8);
+addCountry("ENGx", "British Colonies", 1, 1360, 500, 10);
 addCountry("ENGn", "British Colonies", 1, 1200, 580, 7);
 
 addCountry("JAPc", "", 1, 2030, 300, 6);
@@ -822,7 +837,7 @@ addCountry("CUB", "Cuba", 1, 680, 480, 7);
 addCountry("ALB", "Albania", 1, 1390, 325, 3);
 addCountry("SIB", "White Army", 1, 1770, 140, 20);
 addCountry("ENGb", "British Middle East", 1, 1440, 370, 7);
-addCountry("SYR", "Syria", 1, 1440, 375, 6);
+addCountry("SYR", "Syria", 1, 1470, 375, 6);
 addCountry("UKR", "Ukraine", "a", 1445, 260, 6);
 addCountry("FIN", "Finland", 1, 1380, 160, 7);
 addCountry("GERe", "E. Germany", 1, 1340, 225, 5)

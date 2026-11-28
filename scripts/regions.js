@@ -71,7 +71,7 @@ function regions(year) {
         civ["DAR"].strength = 0;
     }
     if (nextYear == 1875) {
-        civ["EGY"].state = 5;
+        civ["EGY"].state = 6;
         civ["LUO"].strength = 0;
     }
     if (nextYear == 1882) {
@@ -79,6 +79,9 @@ function regions(year) {
         civ["EGY"].owner = colonizingPercentage(rng(161, nextYear), colonizeOldWorld, "ENG", 3, true);
         civ["EGY"].size += 3;
         if (c.pax_francia) civ["EGY"].owner = "FRA";
+    }
+    if (nextYear == 1934 && civ["EGY"].state == 6) {
+        civ["EGY"].state = 5;
     }
     if (nextYear == 1953) {
         civ["EGY"].owner = "none";
@@ -736,10 +739,10 @@ function regions(year) {
 
         // Indian Independence
         if (nextYear == 1947) {
-            if (!c.fuhrerreich) {
+            if (rng(174, nextYear) >= superUnlikely) {
                 civ["RAJ"].owner = "none";
                 civ["RAJ"].x += 35;
-                civ["RAJ"].y -= 15;
+                civ["RAJ"].y -= 10;
                 civ["RAJ"].size += 5;
                 civ["PAK"].strength = 300;
 
@@ -1085,6 +1088,7 @@ function regions(year) {
     if (nextYear == 1912) {
         civ["OTT"].state = 11;
         civ["OTT"].x += 30;
+        civ["GRE"].y += 5;
     }
 
     // Modern Era
@@ -1095,8 +1099,19 @@ function regions(year) {
             civ["OTT"].y -= 10;
             civ["OTT"].x += 45;
             civ["OTT"].y += 12;
+            civ["OTT"].strong = false;
         }
     }
+
+    if (nextYear == rngRange(rng(175, nextYear), 1948, 1971)
+        && civ["OTT"].strong
+    ) {
+        worldNews(`${civ["OTT"].name} Strikes Black Gold`,
+                    `Vast reserves of oil have been discovered beneath Ottoman lands, promising unprecedented wealth and potentially ushering in a new golden age.`,
+                    "https://img.etimg.com/thumb/width-1200,height-900,imgsize-322986,resizemode-75,msid-74022884/industry/energy/oil-gas/middle-easts-2-trillion-wealth-could-just-vanish-in-15-years.jpg",
+                    true, 0, nextYear, 2, false);
+    }
+
     if (nextYear == 2022 &&
         !(rng(154, nextYear) <= possible) &&
         civ["OTT"].name == "Turkey"
@@ -1709,24 +1724,26 @@ function regions(year) {
 
     if (nextYear == rngRange(rng(21, nextYear), -773, -733)) {
         civ["ROM"].strength = 3000;
+        civ["ROM"].techecon = -753;
         worldNews("Founding of Rome",
                     `According to legend, Romulus and Remus have founded the city of Rome. This marks the beginning of what may become one of history's greatest empires.`,
                     "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kapitolinische_W%C3%B6lfin_Museum_Capitolini.jpg",
                     false, 41, nextYear, 2, false);
     }
-    if (civ["ROM"].techecon >= 461) {
+    if (civ["ROM"].techecon >= -292) {
         civ["ROM"].state = 2;
-    } if (civ["ROM"].techecon >= 483) {
+    } if (civ["ROM"].techecon >= -270) {
         civ["ROM"].state = 3;
-    } if (civ["ROM"].techecon >= 531) {
+    } if (civ["ROM"].techecon >= -222) {
         civ["ROM"].state = 4;
     }
 
     // Carthage
     if (nextYear == -810) {
         civ["CAR"].strength = 3000;
+        civ["CAR"].techecon = -810;
     }
-    if (civ["CAR"].techecon == 140) {
+    if (civ["CAR"].techecon == -670) {
         civ["CAR"].state = 2;
     }
 
@@ -1735,11 +1752,11 @@ function regions(year) {
          264 BC – 146 BC
     ////////////////////////*/
 
-    if (rng(1, nextYear) > veryUnlikely && civ["ROM"].techecon >= 544) {
+    if (rng(1, nextYear) > veryUnlikely && civ["ROM"].techecon >= -209) {
         civ["ROM"].state = 5;
     }
     // Rome Wins
-    if (civ["ROM"].techecon == 552) {
+    if (civ["ROM"].techecon == -201) {
         if (rng(1, nextYear) > veryUnlikely) {
             civ["CAR"].strength = 0;
             civ["ROM"].strong = true;
@@ -1776,32 +1793,32 @@ function regions(year) {
             c.yearsCeltic = 0;
         }
     }
-    if (civ["CAR"].techecon == 100) {
+    if (civ["CAR"].techecon == -216) {
         worldNews("Battle of Cannae",
                     "Against all odds, Hannibal defeats Rome's biggest army. Current estimates are that over 70,000 Romans lay slain on the battlefield.",
-                    "https://sites.psu.edu/successoftheromans/wp-content/uploads/sites/10644/2014/04/battle-of-cannae-struggle.jpg",
+                    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Death_of_Paulus_Aemilius_at_the_Battle_of_Cannae_%28Yale_University_Art_Gallery_scan%29.jpg/330px-The_Death_of_Paulus_Aemilius_at_the_Battle_of_Cannae_%28Yale_University_Art_Gallery_scan%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
                     false, 4, nextYear, 2, false);
     }
 
     // Expansion of Rome
     if (civ["ROM"].strong) {
-        if (civ["ROM"].techecon >= 597) {
+        if (civ["ROM"].techecon >= -156) {
             civ["ROM"].state = 6;
-        } if (civ["ROM"].techecon >= 631) {
+        } if (civ["ROM"].techecon >= -122) {
             civ["ROM"].state = 7;
-        } if (civ["ROM"].techecon >= 681) {
+        } if (civ["ROM"].techecon >= -72) {
             civ["ROM"].state = 8;
             if (civ["PER"].strong) {
                 civ["PER"].state = 4;
             }
-        } if (civ["ROM"].techecon >= 703) {
+        } if (civ["ROM"].techecon >= -50) {
             civ["ROM"].state = "8a";
             civ["FRK"].strength = 0;
-        } if (civ["ROM"].techecon >= 731) {
+        } if (civ["ROM"].techecon >= -22) {
             civ["ROM"].state = 9;
-        } if (civ["ROM"].techecon >= 752) {
+        } if (civ["ROM"].techecon >= -1) {
             civ["ROM"].state = 10;
-        } if (civ["ROM"].techecon >= 803) {
+        } if (civ["ROM"].techecon >= 50) {
             civ["ROM"].state = "10a";
         }
     }
@@ -1850,7 +1867,7 @@ function regions(year) {
 
     // Decline of Rome (200 AD)
     civ["ROM"].yearsDecline ++; // rng() fix
-    if (civ["ROM"].strong && !civ["CAR"].strong && civ["ROM"].techecon == 953) {
+    if (civ["ROM"].strong && !civ["CAR"].strong && civ["ROM"].techecon == 200) {
         civ["ROM"].yearsDecline = 200;
     }
     if (civ["ROM"].yearsDecline == 286) {
@@ -1911,6 +1928,7 @@ function regions(year) {
     }
     if (nextYear == 677) {
         civ["BYZ"].state = 3;
+        civ["BYZ"].size -= 2;
     }
     if (nextYear == 766) {
         civ["BYZ"].state = 4;
@@ -2114,19 +2132,19 @@ function regions(year) {
             civ["SPA"].defaultname = "Hispania";
             civ["SPA"].adjective = "Hispanic";
 
-            colonizeNewWorld["SPA"] -= 25;
-            colonizeOldWorld["SPA"] -= 5;
+            colonizeNewWorld["SPA"] = 5;
+            colonizeOldWorld["SPA"] = 5;
             colonizeNewWorld["POR"] = 0;
             colonizeOldWorld["POR"] = 0;
             c.bigEffect = true;
         }
-        if (c.yearsCeltic == rngRange(rng(39, nextYear),200,400)) {
+        if (c.yearsCeltic == rngRange(rng(39, nextYear), 200, 400)) {
             civ["FRA"].strength = 3000;
         }
-        if (c.yearsCeltic == rngRange(rng(40, nextYear),200,400)) {
+        if (c.yearsCeltic == rngRange(rng(40, nextYear), 200, 400)) {
             civ["HRE"].strength = 3000;
         }
-        if (c.yearsCeltic == rngRange(rng(41, nextYear),300,500)) {
+        if (c.yearsCeltic == rngRange(rng(41, nextYear), 300, 500)) {
             civ["SPA"].strength = 3000;
             civ["SPA"].state = 5;
         }
@@ -2222,19 +2240,19 @@ function regions(year) {
                     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8V_7sGZcJYWC0H2mrccvzH2BgSL0bE3occvuYgh0n1A&s=10",
                     false, 33, nextYear-3, 3, true);
             if (rng(15, nextYear) <= superUnlikely || !c.superpowers.includes("USA")) {
-            civ["KOR"].name = "DPR. Korea";
-            civ["DRK"].strength = 0;
-            civ["KOR"].y -= 10;
-            civ["JAP"].x += 15;
+                civ["KOR"].name = "DPR. Korea";
+                civ["DRK"].strength = 0;
+                civ["KOR"].y -= 10;
+                civ["JAP"].x += 15;
             } else if (rng(15, nextYear) <= veryUnlikely) {
-            civ["DRK"].strength = 0;
-            civ["KOR"].y -= 10;
-            civ["JAP"].x += 15;
-            civ["KOR"].name = "Korea";
+                civ["DRK"].strength = 0;
+                civ["KOR"].y -= 10;
+                civ["JAP"].x += 15;
+                civ["KOR"].name = "Korea";
             } else if (rng(15, nextYear) <= unlikely) {
-            civ["DRK"].strength += 0;
+                civ["DRK"].strength += 0;
             } else {
-            civ["DRK"].state = 2;
+                civ["DRK"].state = 2;
             }
         }
     }
@@ -2264,6 +2282,7 @@ function regions(year) {
     if (nextYear == oppositeYear+1) {
         civ["JAP"].adjective = "Japanese";
         civ["JAP"].color = [255, 200, 178];
+        civ["JAP"].stockcolor = [255, 200, 178];
     }
 
     if (nextYear == 250) {
@@ -2384,7 +2403,7 @@ function regions(year) {
         civ["JAP"].name = "Japanese Empire";
         worldNews("The Meiji Restoration",
                     "The Tokugawa shôgun, who ruled Japan during the feudal period, has lost his power and the emperor has been restored to the supreme position.",
-                    "https://origins.osu.edu/sites/default/files/styles/twitter_card_format/public/2023-01/Kenpohapu-chikanobu.jpg",
+                    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/KaiIchiranzu1806.jpg/250px-KaiIchiranzu1806.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
                     false, 28, nextYear, 2, false);
         civ["JAP"].yearsImperial = 0;
     }
@@ -2432,6 +2451,8 @@ function regions(year) {
         }
         if (nextYear == 1941) {
             civ["JAPc"].state = 4;
+            civ["PHI"].state = 3;
+            civ["BUT"].strength = 0;
         }
     }
 
@@ -2630,6 +2651,7 @@ function regions(year) {
         civ["FRA"].adjective = "French";
         civ["FRA"].defaultname = "France";
         civ["FRA"].color = [57, 113, 228];
+        civ["FRA"].stockcolor = [57, 113, 228];
     }
 
     if (civ["ROM"].yearsDecline == 481) {
@@ -2646,9 +2668,9 @@ function regions(year) {
     // Battle of Tours
     if (civ["ROM"].yearsDecline == 732 && civ["ISL"].strong) {
         if (rng(26, nextYear) < veryUnlikely) {
-            worldNews("Muslim Victory at the Battle of Tours",
-                        "The Umayyad forces have defeated Charles Martel and the Frankish army at the Battle of Tours. This victory potentially opens a door for further Islamic expansion.",
-                        "https://qph.cf2.quoracdn.net/main-qimg-272faf350bb8c1f66ececa985fd264af-lq",
+            worldNews("Battle of Tours",
+                        "The Umayyad forces have defeated Charles Martel and the Frankish army at the Battle of Tours. Nothing seems to be able to stop the Islamic forces now.",
+                        "https://cdn.britannica.com/98/141098-050-FB0C37D5/Battle-of-Poitiers-canvas-Charles-de-Steuben.jpg",
                         true, 45, nextYear, 3, true);
 
             c.bigEffect = true;
@@ -2777,7 +2799,7 @@ function regions(year) {
         if (nextYear == 1796) {
             civ["FRA"].state = 5;
             civ["DUT"].name = "Bat.";
-            civ["SWI"].name = "Helvetica";
+            civ["SWI"].name = "Hel.";
             civ["DUT"].color = [74, 124, 226];
             civ["SWI"].color = [74, 124, 226];
         }
@@ -2803,12 +2825,6 @@ function regions(year) {
         }
         if (nextYear == 1814) {
             civ["FRA"].state = 5;
-            /*if (RNG("War_of_1812",year) <= veryUnlikely || civ["SWEc"].strength > 0) {
-              civ["DUTc"].strength = 300;
-              civ["DUTc"].name = "New England";
-              civ["DUTc"].state = "a";
-              civ["DUTc"].y -= 20;
-            }*/
         }
         if (nextYear == 1815) {
             if (rng(145, nextYear) <= unlikely) {
@@ -2837,7 +2853,7 @@ function regions(year) {
                 civ["DUT"].y += 5;
                 civ["DUT"].x -= 8;
                 civ["DUT"].color = [226, 145, 83];
-                civ["SWI"].name = "Switzerland";
+                civ["SWI"].name = "Swi.";
                 civ["SWI"].color = [];
                 civ["SWE"].state = 5;
                 civ["FRA"].state = 4;
@@ -2849,7 +2865,7 @@ function regions(year) {
     if (nextYear == 1922) {
         if (rng(144, nextYear) <= veryLikely && c.kaiserreich) {
             civ["FRA"].ideology = "communism";
-            civ["FRA"].x -= 100;
+            civ["FRA"].x -= 90;
         }
     }
 
@@ -2886,6 +2902,7 @@ function regions(year) {
         civ["GER"].adjective = "German";
         civ["GER"].defaultname = "Germany";
         civ["GER"].color = [0, 49, 83];
+        civ["GER"].stockcolor = [72, 70, 67];
 
         civ["AUS"].adjective = "Austrian";
         civ["AUS"].defaultname = "Austria";
@@ -2952,7 +2969,7 @@ function regions(year) {
     if (nextYear == 1867) {
         civ["GER"].state = 7;
         civ["GER"].name = "N. German Confed."
-        civ["GER"].x -= 30;
+        civ["GER"].x -= 33;
         civ["GER"].y += 5;
         civ["GER"].size += 2;
         if (civ["AUS"].strong) civ["GER"].name = "Prussia";
@@ -2977,7 +2994,8 @@ function regions(year) {
     }
     if (nextYear == 1920) {
         // Fate of Austria
-        if (civ["AUS"].state != 11) {
+        if (civ["AUS"].state != 11 && !civ["HUN"].strong && civ["HUN"].strength <= 0
+        ) {
           if (rng(33, nextYear) <= unlikely) {
             civ["AUS"].name = "Triple Monarchy";
             civ["AUS"].state = "b";
@@ -2987,6 +3005,10 @@ function regions(year) {
             civ["HUN"].strength = 0;
             civ["SER"].name = "Serbia";
           }
+        }
+
+        if (civ["GER"].name == "N. German Confed.") {
+            civ["GER"].name = "N. Germany";
         }
     }
 
@@ -3107,6 +3129,7 @@ function regions(year) {
         civ["ENG"].adjective = "Wessexian";
         civ["ENG"].defaultcolor = [223, 147, 147];
         civ["ENG"].color = [223, 147, 147];
+        civ["ENG"].stockcolor = [223, 147, 147];
 
         civ["SCO"].adjective = "Scottish";
     }
@@ -3302,6 +3325,7 @@ function regions(year) {
         if (nextYear == 1801) {
             civ["ENG"].defaultname = "United Kingdom";
         }
+
         if (nextYear == 1922) {
             civ["ENG"].state = 12;
             civ["IRE"].name = "Ireland";
@@ -3334,6 +3358,12 @@ function regions(year) {
                 civ["SCO"].strength = 100;
             }
         }
+    }
+    
+    if (nextYear >= 1900 &&
+        civ["BRIm"].owner == civ["BRIn"].owner && civ["BRIm"].owner != "none"
+    ) {
+        civ["BRIm"].hideName = true;
     }
 
     // [British Isles]
@@ -3508,7 +3538,8 @@ function regions(year) {
     if (nextYear == oppositeYear+1) {
         civ["ITA"].adjective = "Italian";
         civ["ITA"].defaultname = "Italy";
-        civ["ITA"].defaultcolor = [86, 167, 79];
+        civ["ITA"].color = [86, 167, 79];
+        civ["ITA"].stockcolor = [86, 167, 79];
     }
 
     if (nextYear == 750) {
@@ -3560,8 +3591,9 @@ function regions(year) {
         civ["ITA"].y = 320;
         civ["ITA"].size = 7;
         civ["ITA"].adjective = "Italian";
-        civ["ITA"].defaultcolor = [86, 167, 79];
+        civ["ITA"].color = [86, 167, 79];
         colonizeOldWorld["ITA"] = 8;
+        colonizeNewWorld["ITA"] = 8;
     }
     if (nextYear == 1871) {
         civ["PAP"].strength = 0;
@@ -3569,7 +3601,7 @@ function regions(year) {
     }
 
     // Modern Era
-    if (nextYear == 1947) {
+    if (nextYear == 1947 && c.unified_italy) {
         civ["ITA"].state = 7;
     }
 
@@ -3658,7 +3690,7 @@ function regions(year) {
                         false, 70, nextYear, 2, false);
             civ["SER"].state = 6;
             civ["SER"].name = "Serbia";
-            civ["SER"].x += 5;
+            civ["SER"].x += 15;
             civ["BUL"].name = "Bulgaria";
         }
     }
@@ -3827,9 +3859,11 @@ function regions(year) {
     if (nextYear == 1947) civ["ALB"].strength = 300;
 
     // Modern Era
-    if (nextYear == 1993) {
+    if (nextYear == 1993 && !c.fuhrerreich) {
         if (rng(81, nextYear) <= unlikely) {
             civ["CZE"].strength += 100;
+            civ["CZE"].strong = true;
+            civ["CZE"].state = 1;
         } else if (!civ["HUN"].strong) {
             civ["CZE"].state = 5;
             civ["CZE"].name = "Czechia Slovakia";
@@ -3859,6 +3893,7 @@ function regions(year) {
         civ["RUS"].adjective = "Russian";
         civ["RUS"].defaultname = "Russia";
         civ["RUS"].color = [73, 112, 87];
+        civ["RUS"].stockcolor = [73, 112, 87];
     } 
 
     if (nextYear == 800) {
@@ -4019,6 +4054,7 @@ function regions(year) {
             civ["USA"].x += 30;
             civ["CAN"].strength += 500;
             civ["ALA"].strength += 500;
+            civ["TEX"].strength += 500;
             civ["ORE"].strength = 0;
         } else if (civ["RUS"].ideology == "communism") {
             // Fall of the Soviet Union
@@ -4112,6 +4148,9 @@ function regions(year) {
         civ["EU"].color = [20, 72, 175];
         civ["EU"].adjective = "European";
         annex(civ, "EU", ["FRA","ITA","DUT","BEL"]);
+        civ["GEN"].strength = 0;
+        civ["NAP"].strength = 0;
+        civ["VEN"].strength = 0;
 
         if (civ["GER"].ideology == "democracy") {
             annex(civ, "EU", ["GER"]);
@@ -4286,7 +4325,7 @@ function regions(year) {
         civ["YEM"].united = true;
     }
 
-    if ((rng(124, nextYear) < uncommon && nextYear == rngRange(rng(123, nextYear), 1945, 2017) &&
+    if ((rng(124, nextYear) < atypical && nextYear == rngRange(rng(123, nextYear), 1945, 2017) &&
         !civ["OTT"].strong ) ||
         c.byzantium
     ) {
@@ -4318,6 +4357,7 @@ function regions(year) {
         civ["SPA"].adjective = "Spanish";
         civ["SPA"].defaultname = "Spain";
         civ["SPA"].defaultcolor = [255, 223, 102];
+        civ["SPA"].stockcolor = [255, 223, 102]; // constant
     }
     if (civ["SPA"].iberianUnion) {
         civ["POR"].adjective = "Iberian";
@@ -4727,25 +4767,27 @@ function regions(year) {
         civ["DUTi"].state = 4;
     }
     if (nextYear == 1946) {
-        if (!c.us_imperialism) {
+        if (!c.us_imperialism && !c.big_japan) {
             civ["PHI"].owner = "none";
         }
     }
     if (nextYear == 1947) {
-        if (!c.new_china) {
+        if (!c.new_china && !c.big_japan) {
             civ["DUTi"].owner = "none";
             civ["DUTi"].size += 4;
             civ["DUTi"].x += 20;
 
-            if (rng(151, nextYear) <= uncommon) civ["DUTi"].defaultname = "Nusantara";
+            if (rng(151, nextYear) <= uncommon) {
+                civ["DUTi"].defaultname = "Nusantara";
+            }
         }
     }
-    if (nextYear == 1957) {
+    if (nextYear == 1957 && !c.big_japan) {
         civ["MLY"].owner = "none";
         civ["MLY"].size += 3;
     }
 
-    if (nextYear == 2002) {
+    if (nextYear == 2002 && !c.big_japan) {
         civ["PORi"].owner = "none";
     }
 
@@ -4822,9 +4864,6 @@ function regions(year) {
     if (nextYear == 1951 && c.af_decolonization_level >= 1) {
         civ["LIB"].strength = 100;
     }
-    if (nextYear == 1952) {
-        civ["LIB"].state = 2;
-    }
     if (nextYear == 1956) {
         if (c.af_colonization) {
             civ["MOR"].state = 3;
@@ -4837,7 +4876,6 @@ function regions(year) {
     if (nextYear == 1966) {
         if (!c.fuhrerreich && !c.byzantium) {
             civ["LIB"].strength = 400;
-            civ["LIB"].state = 2;
             civ["LIB"].x -= 10;
             civ["LIB"].y += 15;
             civ["LIB"].size += 4;
@@ -5093,7 +5131,7 @@ function regions(year) {
             }  
         civ["SOM"].strength = 0;
     }
-    if (c.colonizingAfrica == 1897) {
+    if (c.colonizingAfrica == 1896) {
         civ["MAD"].state = 3;
         civ["MAD"].size += 2;
         civ["MAD"].y += 8;
@@ -5110,6 +5148,8 @@ function regions(year) {
             } else {
                 civ["EGY"].state = 7;
             }
+        } else {
+            civ["ENGx"].y = 700;
         }
 
         civ["BUN"].strength = 0;
@@ -5130,19 +5170,29 @@ function regions(year) {
         civ["ABY"].owner = colonizingPercentage(rng(149, nextYear),colonizeOldWorld,"none",1,true);
 
         civ["FRAx"].state = 2;
+        civ["FRAx"].y += 120;
+        civ["FRAx"].x -= 80;
+        civ["FRAx"].size += 6;
+
         if (rng(134, nextYear) <= impossible || c.pax_francia) {
             civ["FRAs"].strength = 61;
             civ["FRAs"].owner = civ["FRAx"].owner;
             civ["FRAs"].state = 2;
+            civ["EGY"].state = 8;
             civ["KON"].strength = 0;
             civ["ABY"].strength = 0;
+            civ["ENGx"].y = 700;
         } else if (rng(134, nextYear) <= veryUnlikely) {
             civ["FRAs"].strength = 61;
             civ["FRAs"].owner = civ["FRAx"].owner;
+            civ["EGY"].state = 8;
+            civ["ENGx"].y = 700;
         }
     
         if (civ["OTT"].strength <= 0) {
-            civ["ITAx"].state = 2;
+            civ["LIB"].state = 2;
+            civ["LIB"].strength = 500;
+            civ["LIB"].owner = colonizingPercentage(rng(173, nextYear),colonizeOldWorld,"ITA",3);
         }
         civ["MAL"].strength = 0;
         civ["SON"].strength = 0;
@@ -5157,15 +5207,26 @@ function regions(year) {
     }
     if (c.colonizingAfrica == 1912) {
         civ["MOR"].strength = 0;
-        civ["ITAx"].state = 2;
+        civ["LIB"].state = 2;
+        civ["LIB"].strength = 500;
+        civ["LIB"].owner = "ITA";
         if (rng(115, nextYear) <= unlikely) {
             civ["ITAx"].state = "a";
+            civ["ABY"].strength = 0;
         }
+    }
+    if (c.colonizingAfrica == 1931) {
+        civ["LIB"].state = 3;
     }
     if (c.colonizingAfrica == 1936 &&
         civ["ITAx"].owner == "ITA"
     ) {
         civ["ABY"].owner = "ITA";
+    }
+    if (c.colonizingAfrica == 1951 && !c.fuhrerreich && !c.kaiserreich) {
+        civ["LIB"].owner = "none";
+        civ["LIB"].state = 3;
+        civ["LIB"].size += 1;
     }
     if (c.colonizingAfrica == 1960) {
         // Decolonization
@@ -5185,36 +5246,38 @@ function regions(year) {
             civ["SOM"].owner = "none";
             civ["SOM"].state = 3;
         
-            civ["ITAx"].state = 3;
+            civ["ITAx"].state = 2;
             civ["ITAx"].owner = "none";
             civ["ITAx"].x = 1520;
             civ["ITAx"].y = 530;
             civ["ITAx"].size = 5;
         }
 
-        civ["CHA"].strength = 300;
-        civ["CHA"].name = "Chad";
-        civ["CHA"].size += 5;
-        civ["CHA"].x += 20;
-        civ["CHA"].y += 10;
-
         if (c.af_decolonization_level >= 2 && c.usa_exists) {
             civ["FRAx"].state = 3;
-            civ["FRAx"].name = "Tunisia";
             civ["FRAx"].owner = "none";
-            civ["FRAx"].x += 50;
+            civ["FRAx"].hideName = true;
+
+            civ["CHA"].strength = 300;
+            civ["CHA"].name = "Chad";
+            civ["CHA"].size += 5;
+            civ["CHA"].x += 20;
+            civ["CHA"].y += 10;
         } else if (civ["FRAs"].strength > 0) {
             civ["FRAs"].strength = 200;
             civ["FRAs"].owner = civ["FRAx"].owner;
+            civ["EGY"].state = 8;
+            civ["ENGx"].y = 700;
         }
         
-        if (c.af_decolonization_level >= 1 && civ["LIB"].strength <= 0) {
+        /*if (c.af_decolonization_level >= 1 && civ["LIB"].strength <= 0) {
             civ["LIB"].strength = 200;
             civ["LIB"].name = "Tripolitania";
             civ["LIB"].state = 2;
             civ["LIB"].x -= 40;
+            civ["LIB"].owner = "none";
             //c.tripolitania = true;
-        }
+        }*/
         
         if (c.af_decolonization_level >= 1) {
             civ["MAD"].owner = "none";
@@ -5250,11 +5313,13 @@ function regions(year) {
             }
         }
     
-        civ["ALG"].strength = 200;
-        civ["ALG"].name = "Algeria";
-        civ["ALG"].x = 1230;
-        civ["ALG"].y = 410;
-        civ["ALG"].size = 9;
+        if (c.af_decolonization_level >= 1) {
+            civ["ALG"].strength = 200;
+            civ["ALG"].name = "Algeria";
+            civ["ALG"].x = 1230;
+            civ["ALG"].y = 410;
+            civ["ALG"].size = 9;
+        }
     }
     if (c.colonizingAfrica == 1965) {
         if ((rng(135, nextYear) <= unlikely && c.af_decolonization_level > 1) ||
@@ -5274,8 +5339,10 @@ function regions(year) {
             civ["SON"].strength = 900;
             civ["GHA"].strength = 900;
             civ["LUB"].strength = 900;
+            civ["KON"].strength = 900;
             civ["KON"].name = "Kongo";
             civ["GERx"].owner = "none";
+            civ["ENGx"].strength = 0;
         }
     }
     if (c.colonizingAfrica == 1967) {
@@ -5331,6 +5398,7 @@ function regions(year) {
     }
 
     // [Africa]
+    owner(civ, "LIB", [], "Libya", "Libya", false);
 
 /* ______________________________
  / \                             \.
@@ -5520,8 +5588,6 @@ function regions(year) {
     if (c.colonizingAmerica == 1778) {
         if (c.pax_francia) {
             civ["QUE"].strength += 400;
-        } else {
-            civ["SPAc"].state = 9;
         }
         civ["BRA"].state = 6;
     }
@@ -5748,6 +5814,10 @@ function regions(year) {
         civ["SPAc"].state = 2;
     }
 
+    if (nextYear == oppositeYear+1) {
+        civ["CUB"].defaultname = "Cuba";
+    }
+
     // Pre-Columbian America
     if (nextYear == 396) {
         civ["AZX"].strength = 2200;
@@ -5897,16 +5967,19 @@ function regions(year) {
     if (c.colonizingAmerica == 1950) {
         civ["MEX"].owner = "none";
     }
+    if (c.colonizingAmerica == 1973 && c.af_decolonization_level >= 2) {
+        civ["ENGk"].owner = "none";
+    }
 
     worldNews("Panama Canal Completed",
           "The Panama Canal has been completed, revolutionizing global trade by connecting the Atlantic and Pacific Oceans.",
           "https://pancanal.com/wp-content/uploads/2021/10/vaporancon.webp",
           false, 28, 1914, 1, false);
 
-    owner(civ,"MEX",[],"Mexico","Mexico",false);
-    owner(civ,"CUB",[],"Cuba","Cuba",false);
-    owner(civ,"ENGk",[],"","",false);
-    owner(civ,"FRAk",[],"St. Domingue","St. Domingue",false);
+    owner(civ, "MEX", [], "Mexico", "Mexico", false);
+    owner(civ, "CUB", [], civ["CUB"].defaultname, civ["CUB"].defaultname, false);
+    owner(civ, "ENGk", [127, 23, 52], "Bahamas", "Bahamas", false);
+    owner(civ, "FRAk", [], "St. Domingue", "St. Domingue", false);
 
 /* ______________________________
  / \                             \.
@@ -5971,7 +6044,10 @@ function regions(year) {
     }
     if (c.colonizingAmerica == 1682) {
         civ["QUE"].state = 4;
-        civ["LOU"].owner = civ["QUE"].owner;
+        civ["LOU"].owner = colonizingPercentage(rng(172, nextYear),colonizeNewWorld,"FRA",3);
+    }
+    if (nextYear == 1700) {
+        civ["LOU"].strength = 800;
     }
     if (c.colonizingAmerica == 1730) {
         civ["CAN"].state = 4;
@@ -6013,9 +6089,11 @@ function regions(year) {
     }
     if (c.colonizingAmerica == 1828) {
         if (!c.usa_exists || civ["USA"].strength <= 0) {
-            civ["FLO"].strength += 300;
-            civ["FLO"].state = 2;
-            civ["FLO"].owner = colonizingPercentage(rng(165, nextYear), colonizeOldWorld, "SPA", 1, true);
+            if (civ["CSA"].strength <= 0) {
+                civ["FLO"].strength += 300;
+                civ["FLO"].state = 2;
+                civ["FLO"].owner = colonizingPercentage(rng(165, nextYear), colonizeOldWorld, "SPA", 1, true);
+            }
 
             civ["USA"].state = 2;
             civ["IRO"].strength = 0;
@@ -6057,7 +6135,7 @@ function regions(year) {
     // French America
     if (c.colonizingAmerica == 1800) {
         if (c.usa_exists && civ[civ["LOU"].owner].strength > 0) {
-            civ["LOU"].strength = 200;
+            civ["LOU"].strength = 500;
         }
     }
     if (nextYear == 1995) {
@@ -6079,7 +6157,7 @@ function regions(year) {
     }
 
     // Spanish North America
-    if (c.colonizingAmerica == 1783) {
+    if (c.colonizingAmerica == 1783 && civ["CSA"].strength <= 0) {
         civ["FLO"].strength = 500;
         civ["FLO"].owner = colonizingPercentage(rng(166, nextYear), colonizeOldWorld, "SPA", 2, true);
     }
@@ -6091,7 +6169,6 @@ function regions(year) {
     if (c.colonizingAmerica == 1792) {
         civ["ALA"].strength = 1250;
         civ["ALA"].owner = "RUS";
-        if (isGlobe) civ["ALA"].hideName = true;
     }
     if (c.colonizingAmerica == 1811) {
         civ["ALA"].state = 2;
@@ -6109,6 +6186,7 @@ function regions(year) {
     if (nextYear == oppositeYear+1) {
         civ["USA"].adjective = "US";
         civ["USA"].color = [20, 134, 240];
+        civ["USA"].stockcolor = [20, 134, 240];
     }
 
     c.unitedStates ++;
@@ -6118,8 +6196,8 @@ function regions(year) {
     if (c.unitedStates == 1773) {
         worldNews("Boston Tea Party",
                 `American colonists, frustrated with ${civ["ENG"].adjective} taxation, have boarded ships and dumped tea into Boston Harbor in protest, escalating colonial tensions.`,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Boston_Tea_Party_w.jpg/1200px-Boston_Tea_Party_w.jpg",
-                false, 50, nextYear, 1, false);
+                "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boston_Tea_Party_w.jpg/330px-Boston_Tea_Party_w.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                false, 50, nextYear, 2, false);
     }
     if (c.unitedStates == 1776) {
         worldNews("The American Revolution",
@@ -6134,6 +6212,9 @@ function regions(year) {
         civ["USA"].strength = 4030;
         civ["USA"].name = "United States of " + c.newWorld;
         c.usa_exists = true;
+        if (civ["DUTc"].strength > 0 && civ["DUT"].state != 1) {
+            civ["USA"].y += 50;
+        }
         worldNews("Declaration of Independence",
                     "The United States has adopted the Declaration of Independence, formally announcing the colonies' separation from Britain and the birth of a new nation.",
                     "https://cdn.britannica.com/21/143621-159-3EDE9040/Declaration-of-Independence-canvas-rotunda-John-Trumbull-July-4-1776.jpg",
@@ -6173,7 +6254,7 @@ function regions(year) {
         colonizeNewWorld["USA"] = 10;
 
         worldNews(`Louisiana Purchase`,
-                `The United States has completed the Louisiana Purchase, acquiring a vast territory from France and doubling the size of the nation.`,
+                `The United States has completed the Louisiana Purchase, acquiring a vast territory from ${civ[civ["LOU"].owner].name} and doubling the size of the nation.`,
                 `https://scphistory.org/wp-content/grand-media/image/exclude_La_Purchase_Map.jpeg`,
                 false, 54, nextYear, 2, true);
  
@@ -6195,6 +6276,7 @@ function regions(year) {
 
                 c.burr_plot = true;
                 c.manifest_destiny = false;
+                c.louisiana_purchase = false;
                 civ["LOU"].strength = 112;
                 civ["LOU"].name = "Kingdom of Burr";
                 civ["LOU"].owner = "none";
@@ -6202,10 +6284,25 @@ function regions(year) {
             }
         }
     }
+    // War of 1812
+    if (c.unitedStates == 1814) {
+        if (rng(176, nextYear) <= veryUnlikely || civ["SWEc"].strength > 0) {
+            civ["DUTc"].strength = 300;
+            civ["DUTc"].owner = "none";
+            civ["DUTc"].state = "a";
+            civ["DUTc"].y -= 20;
+        }
+        if (rng(177, nextYear) >= unlikely) {
+            worldNews(`White House Burns`,
+                    `British forces have captured Washington and set fire to the White House, leaving the ${c.newWorld}n capital in ruins and shaking the young republic.`,
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZyyq4kfrbN6AJG261gV3MxNgrwS6QDY-vAvJDvHwMxtHwsD5IKTWmdEk&s=10",
+                    false, 0, nextYear, 2, false);
+        }
+    }
     if (c.unitedStates == 1818) {
         civ["ORE"].strength = 200;
         civ["ORE"].color = [180, 180, 180];
-        if (civ["CAN"].owner == "ENG" && c.usa_exists && c.louisiana_purchase) {
+        if (civ["CAN"].owner == "ENG" && c.usa_exists && c.louisiana_purchase && !c.burr_plot) {
             civ["ORE"].name = "Columbia (UK/US)";
         }
     }
@@ -6378,7 +6475,6 @@ function regions(year) {
                 civ["ALA"].strength += 300;
             } else if (c.usa_exists) {
                 civ["ALA"].owner = "none";
-                civ["ALA"].hideName = true;
                 annex(civ, "USA", ["ALA"]);
             }
             civ["CAN"].state = 8;
@@ -6388,13 +6484,6 @@ function regions(year) {
             if (!c.manifest_destiny || !c.usa_exists) {
                 civ["CAN"].state = "a";
             }
-        }
-
-        if (civ["ALA"].owner == "RUS" ||
-            (civ["ALA"].owner == "CHI" && !Number.isInteger(civ["CHI"].state))) {
-            civ["ALA"].hideName = true;
-        } else {
-            civ["ALA"].hideName = false;
         }
 
         if (c.unitedStates == 1870) {
@@ -6457,8 +6546,7 @@ function regions(year) {
         if (rng(170, nextYear) <= unlikely && c.usa_exists) {
             c.us_imperialism = true;
             colonizeOldWorld["USA"] = 30;
-            civ["LBR"].name = "U.S. Africa";
-            civ["LBR"].color = civ["USA"].color;
+            civ["LBR"].owner = "USA";
         }
     }
     if (c.unitedStates == 1829) {
@@ -6498,6 +6586,12 @@ function regions(year) {
         civ["USA"].whiteLines = false;
     }
 
+    // TODO: tech for news
+    /*worldNews(`America Establishes Moonbase`,
+                        `American astronauts and engineers have established a permanent lunar settlement, marking a new chapter in space exploration and potentially opening the Moon to human expansion.`,
+                        "alternate history American lunar base 21st century Moon habitat NASA",
+                        true, 0, 2040, 3, true);*/
+
     // Conditionals
     if (civ["USA"].state == 'a' || civ["USA"].state == 'b') {
         civ["USA"].color = [];
@@ -6516,6 +6610,7 @@ function regions(year) {
     }
 
     owner(civ, "CAN", [243, 40, 68], "Canada", civ["CAN"].name2, true);
+    if (civ["CAN"].owner == "FRA") owner(civ, "CAN", [68, 150, 212], "Quebec", "Quebec", true);
     owner(civ, "QUE", [], "Quebec", "Colonies", true);
     owner(civ, "FLO", [206, 128, 56], "Florida", "Florida", true);
     if (!c.burr_plot) owner(civ, "LOU", [], "Louisiana", "Louisiana", false);
@@ -6523,7 +6618,7 @@ function regions(year) {
         owner(civ, "LOU", [], "Orléanie", "Orléanie", false);
     }
 
-    owner(civ, "DUTc", [], "Amsterdam", "Colonies", true);
+    owner(civ, "DUTc", [], "New England", "Colonies", true);
     owner(civ, "SWEc", [], "Delaware", "Colonies", true);
     newLand(civ, "DUTc");
     newLand(civ, "SWEc");
@@ -6531,7 +6626,7 @@ function regions(year) {
     owner(civ, "USA", [], "United States", "Colonies", true);
     owner(civ, "ALA", [0, 0, 87], "Alaska", "Alaska", true);
     owner(civ, "HAW", [], "Hawai'i", "Hawaii", false);
-
+    owner(civ, "LBR", [], "Liberia", "Africa", true);
     // [North America]
 
 /* ______________________________
@@ -6592,14 +6687,71 @@ function regions(year) {
     if (nextYear == rngRange(rng(49, nextYear),1788,1830) && rng(50, nextYear) < unlikely) {
         civ["PORz"].strength = 1000;
         civ["PORz"].owner = colonizingPercentage(rng(51, nextYear), colonizeOldWorld,"POR",2);
+
+        if (!c.taken_names.includes("Tasmania")) {
+            civ["PORz"].defaultname = "Tasmania";
+            c.taken_names.push("Tasmania");
+        } else if (!c.taken_names.includes("Australia")) {
+            civ["PORz"].defaultname = "Australia";
+            c.taken_names.push("Australia");
+        } else if (!c.taken_names.includes("Cookland")) {
+            civ["PORz"].defaultname = "Cookland";
+            c.taken_names.push("Cookland");
+        } else if (!c.taken_names.includes("Ulimaroa")) {
+            civ["PORz"].defaultname = "Ulimaroa";
+            c.taken_names.push("Ulimaroa");
+        } else if (!c.taken_names.includes("Eendrachtsland")) {
+            civ["PORz"].defaultname = "Eendrachtsland";
+            c.taken_names.push("Eendrachtsland");
+        } else {
+            civ["PORz"].defaultname = "Australia";
+        }
     }
     if (nextYear == rngRange(rng(52, nextYear),1788,1830) && rng(53, nextYear) < unlikely) {
         civ["DUTz"].strength = 1000;
         civ["DUTz"].owner = colonizingPercentage(rng(54, nextYear), colonizeOldWorld,"DUT",2);
+
+        if (!c.taken_names.includes("Australia")) {
+            civ["DUTz"].defaultname = "Australia";
+            c.taken_names.push("Australia");
+        } else if (!c.taken_names.includes("Cookland")) {
+            civ["DUTz"].defaultname = "Cookland";
+            c.taken_names.push("Cookland");
+        } else if (!c.taken_names.includes("Tasmania")) {
+            civ["DUTz"].defaultname = "Tasmania";
+            c.taken_names.push("Tasmania");
+        } else if (!c.taken_names.includes("Ulimaroa")) {
+            civ["DUTz"].defaultname = "Ulimaroa";
+            c.taken_names.push("Ulimaroa");
+        } else if (!c.taken_names.includes("Eendrachtsland")) {
+            civ["DUTz"].defaultname = "Eendrachtsland";
+            c.taken_names.push("Eendrachtsland");
+        } else {
+            civ["DUTz"].defaultname = "Australia";
+        }
     }
     if (nextYear == rngRange(rng(55, nextYear),1828,1835) && rng(56, nextYear) < unlikely) {
         civ["FRAz"].strength = 1000;
         civ["FRAz"].owner = colonizingPercentage(rng(57, nextYear), colonizeOldWorld,"FRA",2);
+
+        if (!c.taken_names.includes("Ulimaroa")) {
+            civ["FRAz"].defaultname = "Ulimaroa";
+            c.taken_names.push("Ulimaroa");
+        } else if (!c.taken_names.includes("Cookland")) {
+            civ["FRAz"].defaultname = "Cookland";
+            c.taken_names.push("Cookland");
+        } else if (!c.taken_names.includes("Tasmania")) {
+            civ["FRAz"].defaultname = "Tasmania";
+            c.taken_names.push("Tasmania");
+        } else if (!c.taken_names.includes("Australia")) {
+            civ["FRAz"].defaultname = "Australia";
+            c.taken_names.push("Australia");
+        } else if (!c.taken_names.includes("Eendrachtsland")) {
+            civ["FRAz"].defaultname = "Eendrachtsland";
+            c.taken_names.push("Eendrachtsland");
+        } else {
+            civ["FRAz"].defaultname = "Australia";
+        }
     }
 
     if (nextYear == 1829) {
@@ -6623,7 +6775,7 @@ function regions(year) {
         civ["ENGa"].strength = 1000;
         civ["ENGa"].hideName = true;
     }
-    if (nextYear == 1900) {
+    if (nextYear == 1901) {
         civ["AUZ"].name = "Commonwealth of Australia";
         civ["AUZ"].x -= 140;
         civ["AUZ"].size += 3;
@@ -6659,14 +6811,14 @@ function regions(year) {
     owner(civ,"ZEA",[],"New Zealand","New Zealand",false);
     if (c.taken_names.includes("Zealand")) owner(civ,"ZEA",[],"New Ulster","New Ulster",false);
 
-    owner(civ,"PORz",[15, 45, 122]," "," ",false);
-    owner(civ,"DUTz",[15, 45, 122]," "," ",false);
-    owner(civ,"FRAz",[15, 45, 122]," "," ",false);
+    owner(civ,"PORz",[15, 45, 122],civ["PORz"].defaultname,civ["PORz"].defaultname,false);
+    owner(civ,"DUTz",[15, 45, 122],civ["DUTz"].defaultname,civ["DUTz"].defaultname,false);
+    owner(civ,"FRAz",[15, 45, 122],civ["FRAz"].defaultname,civ["FRAz"].defaultname,false);
 
     owner(civ,"GERc",[],"North Papau Guinea","New Guinea",true);
     owner(civ,"PNG",[],"Papau New Guinea","New Guinea",true);
 
-    if (nextYear < 1900) {
+    if (nextYear < 1901) {
         switch (civ["AUZ"].owner) {
             case "ENG":
                 civ["AUZ"].name = "New South Wales";

@@ -17,11 +17,11 @@ function rearrange(nations) {
     frontItem(nations, "MEXa");
     frontItem(nations, "CEN");
 
-    frontItem(nations, "DUTc");
-    frontItem(nations, "SWEc");
     frontItem(nations, "USA"); 
     frontItem(nations, "CSA");
     frontItem(nations, "TEX");
+    frontItem(nations, "SWEc");
+    frontItem(nations, "DUTc");
 
     frontItem(nations, "ORE");
     frontItem(nations, "LOU");
@@ -212,6 +212,12 @@ function rearrange(nations) {
         frontItem(nations, "POL");
         frontItem(nations, "AUS");
     }
+    if (civ["POL"].weak) {
+        endItem(nations, "POL");
+    }
+    if (civ["CZE"].strong) {
+        frontItem(nations, "CZE");
+    }
     if (civ["FRA"].strong || c.pax_francia) {
         frontItem(nations, "FRA");
     }
@@ -223,6 +229,7 @@ function rearrange(nations) {
     // WWII
     if (civ["SER"].weak) {
         endItem(nations, "SER");
+        civ["HUN"].small = false;
     }
     if (civ["HUN"].strong) {
         frontItem(nations, "HUN");

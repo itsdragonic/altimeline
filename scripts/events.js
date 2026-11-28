@@ -56,6 +56,12 @@ document.addEventListener('keydown', (event) => {
         case 'g':
             enableGlitching = !enableGlitching;
             break;
+        case 't':
+            dontSpin = true;
+            adjustTextPosition = !adjustTextPosition;
+            changingDimensions = false;
+            updateCivs();
+            break;
     }
     if (event.key === ' ') {
         const direction = event.shiftKey ? -1 : 1;
@@ -99,6 +105,7 @@ function calculateEvents() {
         "JAP": 0,
         "USA": 0,
         "ENG": 40,
+        "ITA": 0,
         "none": 10,
     };
     colonizeOldWorld = null;
@@ -188,7 +195,11 @@ async function updateCivs() {
         let x, y, defaultColor, showWhite;
 
         if (Array.isArray(civ.color) && civ.color.length === 3) {
-            img = changeColor(img, civ.color);
+            if (!civ.stockcolor || 
+                JSON.stringify(civ.stockcolor) != JSON.stringify(civ.color)
+            ) {
+                img = changeColor(img, civ.color);
+            }
         }
 
         if (Array.isArray(civ.merge) && civ.merge.length > 0) {
@@ -226,7 +237,7 @@ async function updateCivs() {
     clearInterval(redrawInterval);
 
     // Wait time + loading wheel
-    const waittime = timeline > 1600 ? 1500 : 500;
+    const waittime = timeline >= 1700 ? 1500 : 500;
     setTimeout(() => {
         loading.style.display = 'none';
         isLoading = false;

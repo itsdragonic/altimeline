@@ -63,10 +63,23 @@ function randomColor() {
         [150, 100, 150],  // muted purple
         [190, 100, 140],  // pink
         [200, 120, 80],   // peach
-        [120, 120, 120],  // gray
-        [80, 80, 80],     // dark gray
         [210, 180, 140],  // tan
         [130, 160, 190],  // pale blue
+
+        [180, 80, 40],    // rust / burnt orange
+        [220, 185, 85],   // mustard / sand
+        [130, 170, 130],  // sage green
+        [40, 110, 70],    // muted forest green
+        [100, 120, 160],  // slate blue
+        [80, 90, 130],    // deep slate
+        [200, 110, 120],  // dusty rose
+        [130, 40, 60],    // maroon / brick
+        [160, 140, 180],  // lavender / mauve
+        [70, 170, 150],   // muted turquoise
+        [195, 170, 120],  // khaki
+        [155, 140, 130],  // warm grey / taupe
+        [205, 145, 95],   // light clay
+        [140, 170, 80]    // matcha / yellow-green
     ];
 
     return colors[Math.floor(Math.random() * colors.length)];

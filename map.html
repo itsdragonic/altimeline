@@ -92,7 +92,15 @@
                         <span class="switch"></span>
                     </label>
                     </div>
-            
+
+                    <div class="toggle-switch">
+                        <label>
+                            Text Adjustment (t to toggle)
+                            <input type="checkbox" id="adjust" checked>
+                            <span class="switch"></span>
+                        </label>
+                    </div>
+                    
                     <div class="toggle-switch">
                     <label>
                         Show World Events 
@@ -124,7 +132,7 @@
 
     <!-- Map -->
     <div id="box">
-        <canvas id='main' width='1000' height='563'><canvas>
+        <canvas id='main' width='1000' height='563'></canvas>
         <canvas id='buffer'></canvas>
     </div>
 
@@ -136,6 +144,7 @@
     <script defer src="scripts/data.js"></script>
     <script defer src="scripts/worldevents.js"></script>
     <script defer src="scripts/althist.js"></script>
+    <script defer src="scripts/provinces.js"></script>
     <script defer src="scripts/regions.js"></script>
     <script defer src="scripts/script.js"></script>
     <script defer src="scripts/events.js"></script>
